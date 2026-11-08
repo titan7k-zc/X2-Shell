@@ -117,6 +117,8 @@ Item {
         anchorTop: true
 
         rad: root.rad
+        a_popWAni: true
+        // s_popAniPer:15
 
         file: "../modules/overview/Overview.qml"
 

@@ -18,42 +18,6 @@ Singleton {
 
 
 
-    // system color ctrl
-    onThemeChanged: {
-        setSysColorProcess.c1 = Colors.themeColors[root.theme][3]
-        setSysColorProcess.c2 = Colors.themeColors[root.theme][4]
-        setSysColorProcess.running = true 
-    }
-
-    Process {
-        id: setSysColorProcess
-
-        running: false
-
-        property color c1: undefined
-        property color c2: undefined 
- 
-        command: [
-            "sudo",
-            "/usr/bin/python",
-            "/home/titan/.config/quickshell/X2-Shell/scripts/C_runner.py",
-            "sys_conf",
-            c1,
-            c2           
-        ]
- 
-    }
-
-
-
-
-
-
-
-
-
-
-
 
     // property var themeColors: [["sam1", "#282828", "#2bc1b086", "#f5d69d", "#c7ba9a", "#6bc7ba9a", "#87dd6363"]]
 
@@ -114,9 +78,9 @@ property var themeColors: [
     // [Theme, Background, Surface, Active, Primary, Secondary, Warning, Shadow]
 
     ["Cherry",           "#1E1418", "#1AD7BBC3", "#FF8FA3", "#F0DCE2", "#A98A94", "#FF6B81", "#100B0D"],
-    ["Crimson",          "#000000", '#30959595', "#ED1358", "#B0B0B0", "#959595", "#EF2A68", "#0E0000"],
+    ["Crimson",          "#000000", '#30959595', "#ED1358", "#B0B0B0", "#959595", "#EF2A68", '#2c2c2c'],
     ["Nord",             "#2E3440", "#1A88C0D0", "#88C0D0", "#D8DEE9", "#AEB8C7", "#BF616A", "#12151B"],
-    ["Monochrome",       "#0A0A0A", "#14FFFFFF", "#FFFFFF", "#F5F5F5", "#8A8A8A", "#E0E0E0", '#5b5b5b'],
+    ["Monochrome",       "#0A0A0A", "#14FFFFFF", "#FFFFFF", "#F5F5F5", "#8A8A8A", "#E0E0E0", '#2e2c2c'],
 
     ["Ayu Dark",         "#0D1017", "#1AC7D1DB", "#E6B450", "#D5D8DA", "#8A9199", "#F07178", "#070A10"],
     ["Coffee Dark",      "#211B18", "#1AD1C0B7", "#D9A066", "#E8DDD5", "#A4948C", "#E06C75", "#100C0A"],
@@ -180,9 +144,51 @@ property var themeColors: [
     property color s2: themeColors[theme][6]
 
  
+// notification popup using color directly ,, so need to fix
+
+    // === Calendar (desktop widget) ===
+    readonly property color calendarBackgroundColor: Qt.rgba(background.r, background.g, background.b, 0.55)
+    readonly property color calendarBorderColor: Qt.rgba(active.r, active.g, active.b, 0.18)
+    readonly property color calendarHeaderTextColor: primary
+    readonly property color calendarArrowColor: secondary
+    readonly property color calendarArrowHoverColor: active
+    readonly property color calendarArrowHoverBackgroundColor: Qt.rgba(active.r, active.g, active.b, 0.14)
+    readonly property color calendarWeekdayBackgroundColor: surface
+    readonly property color calendarWeekdayTextColor: secondary
+    readonly property color calendarWeekendTextColor: secondary
+    readonly property color calendarDayTextColor: primary
+    readonly property color calendarOutsideDayTextColor: Qt.rgba(secondary.r, secondary.g, secondary.b, 0.45)
+    readonly property color calendarHoverColor: Qt.rgba(active.r, active.g, active.b, 0.12)
+    readonly property color calendarTodayColor: active
+    readonly property color calendarTodayBackgroundColor: Qt.rgba(active.r, active.g, active.b, 0.16)
+    readonly property color calendarTodayTextColor: active
 
 
+    // system color ctrl
+    onThemeChanged: {
+        setSysColorProcess.c1 = Colors.themeColors[root.theme][3]
+        setSysColorProcess.c2 = Colors.themeColors[root.theme][4]
+        setSysColorProcess.running = true 
+    }
 
+    Process {
+        id: setSysColorProcess
+
+        running: false
+
+        property color c1: undefined
+        property color c2: undefined 
+ 
+        command: [
+            "sudo",
+            "/usr/bin/python",
+            "/home/titan/.config/quickshell/X2-Shell/scripts/C_runner.py",
+            "sys_conf",
+            c1,
+            c2           
+        ]
+ 
+    }
 
 
 
@@ -274,6 +280,8 @@ property var themeColors: [
     readonly property color batteryCtrlTextColor: primary
     // === Control center ===
     readonly property color controlCenterButtonIconColor: primary
+    // === taskbar ===
+    readonly property color taskbarTextColor: primary //[Desktop] text color
 
 
 
@@ -553,8 +561,7 @@ property var themeColors: [
 
 
 
-    // === Taskbar ===
-    readonly property color taskbarTextColor: primary // component is not active but for future use
+
 
 
 

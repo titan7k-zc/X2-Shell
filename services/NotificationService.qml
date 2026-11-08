@@ -1,13 +1,20 @@
 pragma Singleton
 
+
+import QtQuick
 import Quickshell
 import Quickshell.Services.Notifications
-
+import "../components"
+import "../config"
 Singleton {
     id: root
 
     // Expose tracked notifications to other QML files.
     readonly property var notifications: server.trackedNotifications
+
+
+    // Currently displayed notification
+    property var c_Notification: null
 
     NotificationServer {
         id: server
@@ -21,6 +28,7 @@ Singleton {
             // console.log("App:", notification.appName)
             // console.log("Title:", notification.summary)
             // console.log("Body:", notification.body)
+
 
             // // console.log("App icon:", notification.appIcon)
             // // console.log("Notification image:", notification.image)
@@ -52,6 +60,11 @@ Singleton {
 
             // Keep this notification in the tracked model.
             notification.tracked = true                          // clearly explainned in help.txt
+            root.c_Notification = notification
+            // Show the notification popup
+            root._popup()
+
+
         }
     }
 
@@ -108,5 +121,49 @@ Singleton {
         }
     }  
 
+
+
+
+
+
+    Pop8{
+        id:bottom_notification_pop
+        show:false
+        anchorBottom:true
+        bottomMargin: -(35-5) 
+        unloadOnClose:true
+        outsideClickToClose:false
+
+        // d_WAni: true
+        a_popWAni:true
+
+        rad:17
+        
+        file:"../components/Notification.qml"
+    }
+
+    Timer {
+        id: popTimer
+        interval: 5000
+        repeat: false
+        onTriggered: bottom_notification_pop.show = false
+    }
+
+    function _popup() {
+        if (Controls.dnd) {
+            console.log("DND is enabled. Notification popup suppressed.")
+            return
+        }
+        bottom_notification_pop.show = true
+        popTimer.restart()
+    }
+
+    function stopTimer() {
+        popTimer.stop()
+    }
+    function startTimer() {
+        popTimer.start()
+    }
+  
   
 } 

@@ -6,6 +6,7 @@ import Quickshell.Wayland
 import "../../config"
 import "../../components"
 import "./bar_comp"
+import "../widgets"
 
 
 Scope{
@@ -465,11 +466,17 @@ Scope{
                 id:right_bottom_power_pop
                 show:false
                 anchorRight:true
-                // anchorBottom:true
+
 
                 rad:root.rootRadius
+
+                a_popHAni:true
+                // s_popAniPer:5
+
+
+
                 
-                file:"../modules/controlCenter/ControlCenter.qml"//"../modules/bluetooth/BluetoothPanel.qml" 
+                file:"../modules/controlCenter/ControlCenter.qml"
                 
                 
                 IpcHandler {
@@ -491,7 +498,7 @@ Scope{
                 rad:root.rootRadius
                 
                 file:"../modules/powerMenu/PowerMenu.qml"
-                
+
                 IpcHandler {
                     target: "power"
                     function toggle() {
@@ -499,9 +506,9 @@ Scope{
                     }
 
                 }
+                
+                
             }
-
-
             Pop8{
                 id:left_wall_pop
                 show:false
@@ -510,6 +517,9 @@ Scope{
                 unloadOnClose:true
 
                 rad:root.rootRadius
+
+                a_popHAni:true
+                // s_popAniPer:15
                 
                 file:"../modules/wallTheme/WallpaperAndThemeSwitcher.qml"
 
@@ -523,6 +533,9 @@ Scope{
                 }
             }
 
+            Calendar { calendarEnabled: Controls.showWidgets }
+
+
 
             Component.onCompleted: {
                 Controls.allowedWindows = [
@@ -533,47 +546,6 @@ Scope{
                 ]
             }
 
-
-
-            // PanelWindow {
-            //     id: midpop
-
-            //     color: "Transparent"
-
-            //     anchors {
-            //         top: true
-            //         right: true
-            //         left: true
-            //         bottom: true
-            //     }
-
-            //     WlrLayershell.layer:mb.clic?WlrLayer.Overlay: WlrLayer.Top
-            //     WlrLayershell.keyboardFocus: mb.clic ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-
-            //     exclusiveZone: 0
-
-            //     margins.top: -root.tbHei
-
-            //     property var midMask: Region {
-            //         item: mb
-            //     }
-
-            //     mask: midMask
-
-            //     // MidTopB {
-            //     //     id: mb
-
-            //     //     anchors.horizontalCenter: parent.horizontalCenter
-            //     //     openRad:root.rootRadius+(root.rootRadius/2)
-            //     //     closeRed:{
-            //     //         if (root.rootRadius<22){
-            //     //             return root.rootRadius
-            //     //         }else{
-            //     //             return 22
-            //     //         }
-            //     //     }
-            //     // }
-            // }
         }
     }
 
