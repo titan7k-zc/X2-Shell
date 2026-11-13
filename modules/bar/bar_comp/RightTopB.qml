@@ -12,6 +12,7 @@ Item {
     required property int se
     property int hei: 40
     property int wid: 240
+    property bool rrectEnabled:false
 
 
     Rectangle {
@@ -32,8 +33,15 @@ Item {
             Rectangle{
                 anchors.fill: parent
                 topRightRadius: root.se
-                bottomLeftRadius: root.rad
+                bottomLeftRadius: root.rrectEnabled? 0 : root.rad
                 color: Colors.barBorderColor
+
+                Behavior on bottomLeftRadius {
+                    NumberAnimation {
+                        duration: 280
+                        easing.type: Easing.InOutQuad
+                    }
+                }
                 
                 Row{
                     anchors.centerIn: parent

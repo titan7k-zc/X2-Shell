@@ -130,7 +130,7 @@ Singleton {
         id:bottom_notification_pop
         show:false
         anchorBottom:true
-        bottomMargin: -(35-5) 
+        bottomMargin: Controls.rrectStyle? 0 :-(35-5) 
         unloadOnClose:true
         outsideClickToClose:false
 

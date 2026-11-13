@@ -84,10 +84,12 @@ property var themeColors: [
 
     ["Ayu Dark",         "#0D1017", "#1AC7D1DB", "#E6B450", "#D5D8DA", "#8A9199", "#F07178", "#070A10"],
     ["Coffee Dark",      "#211B18", "#1AD1C0B7", "#D9A066", "#E8DDD5", "#A4948C", "#E06C75", "#100C0A"],
-    ["Gruvbox",          "#282828", "#1AD5C4A1", "#83A598", "#EBDBB2", "#A89984", "#FB4934", "#1A1A1A"],
-    // ["Warm Sand",        "#282828", "#2bc1b086",  '#fff1c6', '#9a8f73', "#6bc7ba9a", "#87dd6363", "#1A1A1A"],
+    ["Gruvbox",          "#282828", "#1AD5C4A1", "#86a798", "#EBDBB2", "#A89984", "#FB4934", "#1A1A1A"],
     ["Warm Sand",        "#282828", "#2bc1b086", "#f5d69d", "#c7ba9a", "#6bc7ba9a","#87dd6363",'#0b0b0b'],
     ["Paper White",      "#FAFAFA", "#14000000", "#000000", "#0A0A0A", "#6E6E6E", "#B00020", "#B8B8B8"],
+    // ["Warm Sand",        "#282828", "#2bc1b086",  '#fff1c6', '#9a8f73', "#6bc7ba9a", "#87dd6363", "#1A1A1A"],
+    ["Warm SandMod",        "#282828", "#282828", "#fef0c5", "#c7ba9a", "#6bc7ba9a","#87dd6363",'#0b0b0b'],
+    ["GruvboxMod",          "#282828", "#282828", "#318f81", "#EBDBB2", "#A89984", "#FB4934", "#1A1A1A"],
   
     ["Nord Frost",       "#2E3440", "#1A81A1C1", "#81A1C1", "#ECEFF4", "#AEB8C7", "#BF616A", "#171B22"],
     ["Polar Night",      "#242933", "#1A88C0D0", "#88C0D0", "#E5E9F0", "#9AA4B2", "#BF616A", "#10141B"],
@@ -101,6 +103,7 @@ property var themeColors: [
     ["Emerald Night",    "#14181F", "#1A4FD1A5", "#4FD1A5", "#E8EDF2", "#8D98A8", "#FF6B81", "#0B0E13"],
     ["Rose Pine",        "#191724", "#1A26233A", "#9CCFD8", "#E0DEF4", "#908CAA", "#EB6F92", "#100F18"],
     ["Everforest",       "#2D353B", "#1AA7C080", "#A7C080", "#D3C6AA", "#9DA9A0", "#E67E80", "#1E2529"],
+    ["Rose Pined",        "#282A36", "#1A26233A", "#9CCFD8", "#E0DEF4", "#908CAA", "#EB6F92", "#100F18"],
 
     ["One Dark",         "#282C34", "#1A61AFEF", "#61AFEF", "#ABB2BF", "#7F848E", "#E06C75", "#1C1F25"],
     ["Kanagawa",         "#1F1F28", "#1A7E9CD8", "#7E9CD8", "#DCD7BA", "#727169", "#E46876", "#11111A"],

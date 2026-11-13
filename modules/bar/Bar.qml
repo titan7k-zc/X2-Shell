@@ -19,11 +19,20 @@ Scope{
     property int bottomCBarWid: 640
     property int tbHei: 35 // Main visible top,bottom bar height
     property int hei: tbHei+(tbHei/3.5) //Total height for top/bottom PanelWindow
+    property bool rrect: Controls.rrectStyle
 
 
 
-    property int conHei: 5 //  connectors height  (max 5)
+    property int conHei: root.rrect? root.tbHei : 5 //  connectors height  (max 5)
     property real conHeiMar: 0//-(conHei-0.8) //  hei Margin..
+
+
+    Behavior on conHei {
+        NumberAnimation {
+            duration: 250
+            easing.type: Easing.InOutQuad
+        }
+    }
 
     Variants{
         model:Quickshell.screens
@@ -60,7 +69,7 @@ Scope{
                 TopB{
                     id: topB
                     z:1
-                    
+                    rrectEnabled:root.rrect
                     rad:root.rootRadius
                     wid:root.bottomCBarWid*2-(rootRadius*2)
                     hei:root.tbHei
@@ -78,6 +87,7 @@ Scope{
                     se:root.screenCorners
                     wid:root.topCBarWid
                     hei:root.tbHei
+                    rrectEnabled:root.rrect
 
                     anchors {
                         left: parent.left
@@ -92,6 +102,7 @@ Scope{
                     se:root.screenCorners
                     wid:root.topCBarWid
                     hei:root.tbHei
+                    rrectEnabled:root.rrect
 
                     anchors {
                         right: parent.right
@@ -114,11 +125,12 @@ Scope{
                     
                     height: root.conHei
                     color:root.borderColor
+                    
 
                     Curves{
                         anchors.top: parent.bottom
                         anchors.left: parent.left
-                        radius: root.rootRadius
+                        radius: root.rrect ? 0 : root.rootRadius
                         isTop: true
                         color: root.borderColor
                         z: 10
@@ -126,7 +138,7 @@ Scope{
                     Curves{
                         anchors.top: parent.bottom
                         anchors.right: parent.right
-                        radius: root.rootRadius
+                        radius: root.rrect ? 0 : root.rootRadius
                         isTop: true
                         color: root.borderColor
                         mirrored: true
@@ -169,7 +181,7 @@ Scope{
                     Curves{
                         anchors.top: parent.bottom
                         anchors.left: parent.left
-                        radius: root.rootRadius
+                        radius: root.rrect ? 0 : root.rootRadius
                         isTop: true
                         color: root.borderColor
                         z: 10
@@ -177,7 +189,7 @@ Scope{
                     Curves{
                         anchors.top: parent.bottom
                         anchors.right: parent.right
-                        radius: root.rootRadius
+                        radius: root.rrect ? 0 : root.rootRadius
                         isTop: true
                         color: root.borderColor
                         mirrored: true
@@ -237,6 +249,7 @@ Scope{
                     se:root.screenCorners
                     wid:root.bottomCBarWid
                     hei:root.tbHei
+                    rrectEnabled:root.rrect
                     anchors {
                         left: parent.left
                         bottom: parent.bottom
@@ -250,6 +263,7 @@ Scope{
                     se:root.screenCorners
                     wid:root.bottomCBarWid
                     hei:root.tbHei
+                    rrectEnabled:root.rrect
                     anchors {
                         right: parent.right
                         bottom: parent.bottom
@@ -273,7 +287,7 @@ Scope{
                     Curves{
                         anchors.bottom: parent.top
                         anchors.left: parent.left
-                        radius: root.rootRadius
+                        radius: root.rrect ? 0 : root.rootRadius
                         isTop: false
                         color: root.borderColor
                         z: 10
@@ -281,7 +295,7 @@ Scope{
                     Curves{
                         anchors.bottom: parent.top
                         anchors.right: parent.right
-                        radius: root.rootRadius
+                        radius: root.rrect ? 0 : root.rootRadius
                         isTop: false
                         color: root.borderColor
                         mirrored: true

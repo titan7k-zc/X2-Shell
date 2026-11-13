@@ -8,13 +8,15 @@ Singleton {
 
     Settings {
         id: controls
-        property bool m_layer: false
+        property bool s_layer: false
         property bool s_Widgets: false
-        property bool f_Dnd: false
+        property bool s_Dnd: false
+        property bool s_rrectStyle: false
     }
     property list<var> allowedWindows: []  
 
-    property alias multiLayer: controls.m_layer
+    property alias multiLayer: controls.s_layer
     property alias showWidgets: controls.s_Widgets
-    property alias dnd: controls.f_Dnd
+    property alias dnd: controls.s_Dnd
+    property alias rrectStyle: controls.s_rrectStyle
 }

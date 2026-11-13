@@ -140,6 +140,56 @@ Item{
                         Layout.fillWidth: true
                         Layout.fillHeight: true 
                         radius: 10
+                        property bool active: Controls.rrectStyle
+                        scale: rrectMouseArea.pressed ? 0.94 : rrectMouseArea.containsMouse ? 1.03 : 1.0
+                        color: active ? Colors.controlCenterButtonActiveColor
+                            : rrectMouseArea.pressed ? Colors.controlCenterButtonPressedColor
+                            : rrectMouseArea.containsMouse ? Colors.controlCenterButtonHoverColor
+                            : Colors.controlCenterButtonColor
+                        border.width: 1
+                        border.color: active ? Colors.controlCenterButtonActiveBorderColor : Colors.controlCenterButtonBorderColor
+                        Behavior on color {
+                            ColorAnimation {
+                                duration: 180
+                                easing.type: Easing.OutCubic
+                            }
+                        }
+                        Behavior on border.color {
+                            ColorAnimation {
+                                duration: 180
+                                easing.type: Easing.OutCubic
+                            }
+                        }
+                        Behavior on scale {
+                            NumberAnimation {
+                                duration: 180
+                                easing.type: Easing.OutBack
+                            }
+                        }
+                        Text{
+                            anchors.centerIn: parent
+                            text:"󱓼"
+                            font.pixelSize: 20
+                            color: parent.active ? Colors.controlCenterButtonActiveIconColor : Colors.controlCenterButtonIconColor
+                            Behavior on color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
+                        }
+
+                        MouseArea{
+                            id: rrectMouseArea
+                            anchors.fill:parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked:{
+                                Controls.rrectStyle=!Controls.rrectStyle
+                                console.log("rrect:-" + Controls.rrectStyle)
+                            }
+                        }
+
+                    }
+                    Rectangle{
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true 
+                        radius: 10
                         property bool active: Controls.dnd
                         scale: dndMouseArea.pressed ? 0.94 : dndMouseArea.containsMouse ? 1.03 : 1.0
                         color: active ? Colors.controlCenterButtonActiveColor

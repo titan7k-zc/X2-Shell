@@ -16,6 +16,7 @@ Item {
     required property int se
     property int hei: 40
     property int wid: 640
+    property bool rrectEnabled:false
 
 
     Rectangle {
@@ -35,10 +36,15 @@ Item {
 
             Rectangle{
                 anchors.fill: parent
-                topRightRadius: root.rad
+                topRightRadius: root.rrectEnabled? 0 : root.rad
                 bottomLeftRadius: root.se
                 color: Colors.barBorderColor
-                
+                Behavior on topRightRadius {
+                    NumberAnimation {
+                        duration: 280
+                        easing.type: Easing.InOutQuad
+                    }
+                }
                 Taskbar {
                     id:tb
                     maxWidth:root.wid-40

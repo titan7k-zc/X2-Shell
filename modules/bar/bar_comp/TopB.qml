@@ -14,6 +14,7 @@ Item {
     implicitHeight: topMid.height
 
     required property int rad
+    property bool rrectEnabled:false
     property int hei: 40
     property int wid: 240
 
@@ -23,9 +24,22 @@ Item {
         width: root.wid 
         height: root.hei
 
-        bottomRightRadius: root.rad
-        bottomLeftRadius: root.rad
+        bottomRightRadius:root.rrectEnabled? 0 : root.rad
+        bottomLeftRadius: root.rrectEnabled? 0 : root.rad
         color: Colors.barBorderColor
+
+        Behavior on bottomRightRadius {
+            NumberAnimation {
+                duration: 280
+                easing.type: Easing.InOutQuad
+            }
+        }
+        Behavior on bottomLeftRadius {
+            NumberAnimation {
+                duration: 280
+                easing.type: Easing.InOutQuad
+            }
+        }
 
         
 

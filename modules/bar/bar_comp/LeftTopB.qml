@@ -12,6 +12,7 @@ Item {
     required property int se
     property int hei: 40
     property int wid: 240
+    property bool rrectEnabled:false
 
     Rectangle {
         id: leftT
@@ -31,10 +32,15 @@ Item {
 
             Rectangle{
                 anchors.fill: parent
-                bottomRightRadius: root.rad
+                bottomRightRadius: root.rrectEnabled? 0 : root.rad
                 topLeftRadius: root.se
                 color: Colors.barBorderColor
-            
+                Behavior on bottomRightRadius {
+                    NumberAnimation {
+                        duration: 280
+                        easing.type: Easing.InOutQuad
+                    }
+                }
                 Workspace {
                     anchors.centerIn: parent
                     anchors.verticalCenterOffset: 0

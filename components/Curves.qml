@@ -13,6 +13,7 @@ Shape {
     required property color color
     property bool isTop: true
     property bool mirrored: false
+    property bool aniEnabled: true
 
     implicitWidth: cWidth
     implicitHeight: cHeight
@@ -23,6 +24,14 @@ Shape {
         xScale: root.mirrored ? -1 : 1
         origin.x: root.cWidth / 2
         origin.y: 0
+    }
+
+    Behavior on radius {
+        enabled: root.aniEnabled
+        NumberAnimation {
+            duration: 250
+            easing.type: Easing.InOutQuad
+        }
     }
 
     ShapePath {

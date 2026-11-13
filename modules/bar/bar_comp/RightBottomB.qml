@@ -14,6 +14,7 @@ Item {
     required property int se
     property int hei: 40
     property int wid: 640
+    property bool rrectEnabled:false
 
     signal notificationClicked()
 
@@ -36,8 +37,14 @@ Item {
             Rectangle{
                 anchors.fill: parent
                 bottomRightRadius: root.se
-                topLeftRadius: root.rad
+                topLeftRadius: root.rrectEnabled? 0 : root.rad
                 color: Colors.barBorderColor
+                Behavior on topLeftRadius {
+                    NumberAnimation {
+                        duration: 280
+                        easing.type: Easing.InOutQuad
+                    }
+                }
 
                 Row{
                     anchors.verticalCenter:parent.verticalCenter

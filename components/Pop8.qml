@@ -372,6 +372,7 @@ Scope {
 
             // curve 1
             Curves {
+                aniEnabled:false
                 anchors.left: {
                     if (root.menueLoc===1 || root.menueLoc===8){
                         return menu.left
@@ -429,6 +430,7 @@ Scope {
         
             // curve 2
             Curves {
+                aniEnabled:false
                 anchors.left: {
                     if (root.menueLoc === 7 || root.menueLoc === 8) {
                         return menu.left
