@@ -484,8 +484,11 @@ Scope{
 
                 rad:root.rootRadius
 
+                // d_HAni:true
+
                 a_popHAni:true
-                // s_popAniPer:5
+                s_popAniPer:20
+                // animDuration: 500 
 
 
 
@@ -507,7 +510,8 @@ Scope{
                 // anchorRight:true
                 // anchorBottom:true
                 anchorLeft:true
-                anchorTop:true
+                // anchorTop:true
+                topMargin:20
 
                 rad:root.rootRadius
                 

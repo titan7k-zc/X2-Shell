@@ -18,67 +18,11 @@ Singleton {
 
 
 
-
-    // property var themeColors: [["sam1", "#282828", "#2bc1b086", "#f5d69d", "#c7ba9a", "#6bc7ba9a", "#87dd6363"]]
-
-// property var themeColors: [
-//     ["Cherry",           "#1E1418", "#2bD7BBC3", "#FF8FA3", "#D7BBC3", "#6bD7BBC3", "#87E0505F"],
-//     ["Crimson",          "#000000", "#2bB0B0B0", "#ED1358", "#B0B0B0", "#6bB0B0B0", "#87FFA040"],
-//     ["Nord",             "#2E3440", "#2bD8DEE9", "#88C0D0", "#D8DEE9", "#6bD8DEE9", "#87BF616A"],
-//     ["Monochrome",       "#0A0A0A", "#2bD0D0D0", "#FFFFFF", "#D0D0D0", "#6bD0D0D0", "#87FF6B6B"],
-//     ["Ayu Dark",         "#0D1017", "#2bB7BDC5", "#E6B450", "#B7BDC5", "#6bB7BDC5", "#87F07178"],
-//     ["Coffee Dark",      "#211B18", "#2bD1C0B7", "#D9A066", "#D1C0B7", "#6bD1C0B7", "#87D0584F"],
-//     ["Gruvbox",          "#282828", "#2bD5C4A1", "#83A598", "#D5C4A1", "#6bD5C4A1", "#87FB4934"],
-//     ["Warm Sand",        "#282828", "#2bc1b086", '#f5d69d', '#d0c29f', "#6bc7ba9a", "#87dd6363"],
-
-
-
-//     ["Warm Sand2",       '#1a1a1a', "#323232", '#fff1c6', '#9a8f73', "#6bc7ba9a", "#87dd6363"],
-    
-    
-     
-    
-    
-//     ["Paper White",      "#BAB6B6", "#2b2A2A2A", "#000000", "#2A2A2A", "#6b2A2A2A", "#87B00020"],
-//     ["Nord Frost",       "#2E3440", "#2bD8DEE9", "#8FBCBB", "#D8DEE9", "#6bD8DEE9", "#87BF616A"],
-//     ["Polar Night",      "#242933", "#2bC8D0DC", "#88C0D0", "#C8D0DC", "#6bC8D0DC", "#87BF616A"],
-//     ["Blue Steel",       "#202833", "#2bB8C7D9", "#6FA8DC", "#B8C7D9", "#6bB8C7D9", "#87E06C75"],
-//     ["Deep Ocean",       "#0D1B24", "#2bB0C4CC", "#5FB3B3", "#B0C4CC", "#6bB0C4CC", "#87E5646E"],
-//     ["Aurora",           "#182027", "#2bB9CCC7", "#A3BE8C", "#B9CCC7", "#6bB9CCC7", "#87BF616A"],
-//     ["Catppuccin Mocha", "#1E1E2E", "#2bBAC2DE", "#89B4FA", "#BAC2DE", "#6bBAC2DE", "#87F38BA8"],
-//     ["Tokyo Night",      "#1A1B26", "#2bA9B1D6", "#7AA2F7", "#A9B1D6", "#6bA9B1D6", "#87F7768E"],
-//     ["Dracula",          "#282A36", "#2bF8F8F2", "#BD93F9", "#F8F8F2", "#6bF8F8F2", "#87FF5555"],
-//     ["Emerald Night",    "#14181F", "#2bC5CDD9", "#4FD1A5", "#C5CDD9", "#6bC5CDD9", "#87F0647A"],
-//     ["Rose Pine",        "#191724", "#2bE0DEF4", "#C4A7E7", "#E0DEF4", "#6bE0DEF4", "#87EB6F92"],
-//     ["Everforest",       "#2D353B", "#2bD3C6AA", "#A7C080", "#D3C6AA", "#6bD3C6AA", "#87E67E80"],
-//     ["One Dark",         "#282C34", "#2bABB2BF", "#61AFEF", "#ABB2BF", "#6bABB2BF", "#87E06C75"],
-//     ["Kanagawa",         "#1F1F28", "#2bC8C093", "#7E9CD8", "#C8C093", "#6bC8C093", "#87E82424"],
-//     ["Nord Aurora",      "#3B4252", "#2bE5E9F0", "#88C0D0", "#E5E9F0", "#6bE5E9F0", "#87BF616A"],
-//     ["Material Ocean",   "#0F111A", "#2bC5C8C6", "#82AAFF", "#C5C8C6", "#6bC5C8C6", "#87F07178"],
-//     ["Moonlight",        "#222436", "#2bA9B8E8", "#82AAFF", "#A9B8E8", "#6bA9B8E8", "#87FF757F"],
-//     ["Horizon",          "#1C1E26", "#2bD5D8DA", "#FAB795", "#D5D8DA", "#6bD5D8DA", "#87E95678"],
-//     ["Monokai",          "#272822", "#2bF8F8F2", "#66D9EF", "#F8F8F2", "#6bF8F8F2", "#87F92672"],
-//     ["Solarized Dark",   "#002B36", "#2b93A1A1", "#268BD2", "#93A1A1", "#6b93A1A1", "#87DC322F"],
-//     ["Cyberpunk",        "#0B0E14", "#2bC5C8C6", "#00E5FF", "#C5C8C6", "#6bC5C8C6", "#87FF00A8"],
-//     ["Synthwave",        "#241B2F", "#2bE6E1FF", "#FF7EDB", "#E6E1FF", "#6bE6E1FF", "#87FE4450"],
-//     ["Amethyst",         "#17131F", "#2bD4C5E2", "#A970FF", "#D4C5E2", "#6bD4C5E2", "#87F0647A"],
-//     ["Oceanic",          "#0B1E26", "#2bB8CDD2", "#5CCFE6", "#B8CDD2", "#6bB8CDD2", "#87F0646E"],
-//     ["Forest Night",     "#101A16", "#2bB9D0C1", "#78C091", "#B9D0C1", "#6bB9D0C1", "#87E5646E"],
-//     ["Midnight",         "#10141C", "#2bB8C2D1", "#6C8ED4", "#B8C2D1", "#6bB8C2D1", "#87E06C75"],
-//     ["Obsidian",         "#111111", "#2bC8C8C8", "#6EA8FE", "#C8C8C8", "#6bC8C8C8", "#87F14C4C"],
-//     ["Slate",            "#20242B", "#2bBEC6D1", "#7FA6D9", "#BEC6D1", "#6bBEC6D1", "#87E06C75"],
-//     ["Arctic",           "#18212B", "#2bC7D5E3", "#72B7FF", "#C7D5E3", "#6bC7D5E3", "#87F0707A"],
-//     ["Deep Purple",      "#181520", "#2bC8BED8", "#9B7BFF", "#C8BED8", "#6bC8BED8", "#87F0647A"],
-//     ["Lavender",         "#191722", "#2bCAC2DF", "#A78BFA", "#CAC2DF", "#6bCAC2DF", "#87F0647A"],
-// ]
-
-
-
 property var themeColors: [
     // [Theme, Background, Surface, Active, Primary, Secondary, Warning, Shadow]
 
     ["Cherry",           "#1E1418", "#1AD7BBC3", "#FF8FA3", "#F0DCE2", "#A98A94", "#FF6B81", "#100B0D"],
-    ["Crimson",          "#000000", '#30959595', "#ED1358", "#B0B0B0", "#959595", "#EF2A68", '#2c2c2c'],
+    ["Crimson",          "#000000", '#30959595', "#ff005a", "#B0B0B0", "#959595", "#EF2A68", '#2c2c2c'],
     ["Nord",             "#2E3440", "#1A88C0D0", "#88C0D0", "#D8DEE9", "#AEB8C7", "#BF616A", "#12151B"],
     ["Monochrome",       "#0A0A0A", "#14FFFFFF", "#FFFFFF", "#F5F5F5", "#8A8A8A", "#E0E0E0", '#2e2c2c'],
 

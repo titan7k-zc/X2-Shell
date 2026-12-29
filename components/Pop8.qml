@@ -104,9 +104,9 @@ Scope {
     property bool d_WAni: false
 
 
-    property bool a_popHAni: false
-    property bool a_popWAni: false
-    property real s_popAniPer: 15
+    property bool a_popHAni: false   // height value not 0 when closing , opening 
+    property bool a_popWAni: false   // width value not 0 when closing , opening
+    property real s_popAniPer: 15   // percentage of height/width to keep when closing , opening
 
     // close-phase durations
     property real closeHDur: animDuration
@@ -121,10 +121,10 @@ Scope {
         exclusiveZone: 0
         color: Colors.popupMenuTransparentColor
 
-        anchors.top: root.anchorTop
-        anchors.bottom: root.anchorBottom
-        anchors.left: root.anchorLeft
-        anchors.right: root.anchorRight
+        anchors.top: root.anchorTop || root.topMargin!==0
+        anchors.bottom: root.anchorBottom || root.bottomMargin!==0
+        anchors.left: root.anchorLeft   || root.leftMargin!==0
+        anchors.right: root.anchorRight || root.rightMargin!==0
 
 
         implicitWidth: root.menuWidth+root.rad*2

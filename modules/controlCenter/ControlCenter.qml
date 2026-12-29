@@ -12,7 +12,7 @@ Item{
     Rectangle{
         id:panel
         width:450
-        height:1400
+        height:1020
         color: Colors.controlCenterTransparentColor
         
         ColumnLayout {
@@ -247,7 +247,8 @@ Item{
                         Text{
                             anchors.centerIn: parent
                             text:""
-                            font.pixelSize: 20
+                            font.family: "JetBrainsMono Nerd Font Mono"
+                            font.pixelSize: 28
                             color: Colors.controlCenterButtonIconColor
                             Behavior on color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
                         }

@@ -35,7 +35,7 @@ FocusScope {
 
     readonly property int maxVisibleItems: 4
     readonly property int rowHeight: 80
-    readonly property int panelWidth:400 //640
+    readonly property int panelWidth:420 //640
     readonly property int panelPadding: 12
     readonly property int searchBarHeight: 44
     readonly property int panelHeaderHeight: 88
@@ -364,6 +364,7 @@ FocusScope {
 
                         radius: 10
                         color: delegateRoot.isSelected ? Colors.launcherAccentColor : Colors.launcherBorderColor
+                        opacity: 0.4
                     }
 
                     // ─────────────────────────────────────────
@@ -445,7 +446,7 @@ FocusScope {
                                     family: root.fontFamily
                                 }
                                 color: Colors.launcherPrimaryTextColor
-                                opacity: 0.35
+                                opacity: 0.9
                             }
                         }
                     }
